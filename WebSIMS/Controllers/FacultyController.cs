@@ -115,12 +115,12 @@ namespace WebSIMS.Controllers
                     }
 
                     await _facultyService.UpdateAsync(facultyToUpdate);
-                    TempData["SuccessMessage"] = "Cập nhật giảng viên thành công!";
+                    TempData["SuccessMessage"] = "Lecturer updated successfully!";
                     return RedirectToAction(nameof(Index));
                 }
                 catch (Exception ex)
                 {
-                    TempData["ErrorMessage"] = $"Lỗi khi cập nhật: {ex.Message}";
+                    TempData["ErrorMessage"] = $"Error while updating: {ex.Message}";
                     return View(faculty);
                 }
             }
@@ -142,11 +142,11 @@ namespace WebSIMS.Controllers
             try
             {
                 await _facultyService.DeleteAsync(id);
-                TempData["SuccessMessage"] = "Xóa giảng viên thành công!";
+                TempData["SuccessMessage"] = "Delete instructor successfully!";
             }
             catch (Exception ex)
             {
-                TempData["ErrorMessage"] = $"Lỗi khi xóa: {ex.Message}";
+                TempData["ErrorMessage"] = $"Error while deleting: {ex.Message}";
             }
             return RedirectToAction(nameof(Index));
         }

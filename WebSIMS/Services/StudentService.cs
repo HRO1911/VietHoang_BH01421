@@ -33,10 +33,16 @@ namespace WebSIMS.Services
                 student.EnrollmentDate ??= DateTime.Now;
                 _context.StudentsDb.Add(student);
                 await _context.SaveChangesAsync();
-                
-                // Tự động đăng ký student mới vào tất cả courses hiện có
-                await _autoEnrollmentService.AutoEnrollNewStudentAsync(student.StudentID);
-                
+
+                try
+                {
+                    await _autoEnrollmentService.AutoEnrollNewStudentAsync(student.StudentID);
+                }
+                catch
+                {
+                    // Có thể ghi log lỗi ở đây, không ảnh hưởng trả về
+                }
+
                 return true;
             }
             catch
@@ -44,6 +50,7 @@ namespace WebSIMS.Services
                 return false;
             }
         }
+
 
         public async Task<bool> UpdateStudentAsync(Student student)
         {

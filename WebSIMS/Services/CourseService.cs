@@ -73,11 +73,22 @@ namespace WebSIMS.Services
         {
             try
             {
+                // Lấy tất cả StudentCourses liên quan đến course cần xóa
+                var relatedStudentCourses = _context.StudentCoursesDb.Where(sc => sc.CourseID == id);
+
+                if (relatedStudentCourses.Any())
+                {
+                    _context.StudentCoursesDb.RemoveRange(relatedStudentCourses);
+                }
+
+                // Tìm course chính
                 var course = await _context.CoursesDb.FindAsync(id);
                 if (course == null)
                     return false;
 
+                // Xóa course
                 _context.CoursesDb.Remove(course);
+
                 await _context.SaveChangesAsync();
                 return true;
             }
@@ -86,5 +97,6 @@ namespace WebSIMS.Services
                 return false;
             }
         }
+
     }
 }

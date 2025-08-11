@@ -12,9 +12,27 @@
     <div class="row justify-content-center mb-4">
         <div class="col-md-8 text-center">
             <h2>Student List</h2>
+
+            <!-- Thông báo Success -->
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <!-- Thông báo Error -->
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
         </div>
     </div>
-
+    <!-- Phần còn lại của view -->
     <!-- Thêm nút Register Student -->
     @if (isAdmin || isFaculty)
     {
@@ -86,8 +104,8 @@
                                                 @Html.AntiForgeryToken()
                                                 <input type="hidden" name="studentId" value="@student.StudentID" />
                                                 <input type="hidden" name="courseId" value="0" />
-                                                <button type="submit" class="btn btn-sm btn-primary" 
-                                                        onclick="return confirm('Đăng ký sinh viên @student.FirstName @student.LastName vào tất cả khóa học?')">
+                                                <button type="submit" class="btn btn-sm btn-primary"
+                                                        onclick="return confirm('Student Registration @student.FirstName @student.LastName into all courses?')">
                                                     <i class="fas fa-user-plus"></i> Register
                                                 </button>
                                             </form>
